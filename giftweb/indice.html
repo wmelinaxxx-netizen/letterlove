@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Cartas - Índice</title>
+  
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJDXE2HD3E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TJDXE2HD3E');
+</script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url('fondo/nuevo8.jpeg') center/cover fixed;
+      background-color: rgba(255, 255, 255, 0);
+      background-blend-mode: lighten;
+      font-family: 'Playpen Sans', cursive;
+      color: #283618;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Partículas flotantes de fondo */
+    .bg-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.747);
+      font-size: 12px;
+      animation: bgFloat 15s linear infinite;
+    }
+
+    @keyframes bgFloat {
+      0% {
+        transform: translateY(100vh) translateX(0px);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-100px) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideInUp 0.8s ease forwards 0.2s;
+    }
+
+    .header h1 {
+      font-size: 3em;
+      font-weight: 600;
+      color: #d4d4da;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .header p {
+      font-size: 1.3em;
+      color: #d4d4da;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .contador {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.2em;
+      color: #d4d4da;
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards 0.8s;
+    }
+
+    .calendario {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .carta-item {
+      background: rgba(255, 253, 231, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      border: 2px solid transparent;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideInUp 0.6s ease forwards;
+    }
+
+    .carta-item:nth-child(1) { animation-delay: 0.3s; }
+    .carta-item:nth-child(2) { animation-delay: 0.4s; }
+    .carta-item:nth-child(3) { animation-delay: 0.5s; }
+    .carta-item:nth-child(4) { animation-delay: 0.6s; }
+    .carta-item:nth-child(5) { animation-delay: 0.7s; }
+    .carta-item:nth-child(6) { animation-delay: 0.8s; }
+    .carta-item:nth-child(7) { animation-delay: 0.9s; }
+    .carta-item:nth-child(8) { animation-delay: 1.0s; }
+    .carta-item:nth-child(9) { animation-delay: 1.1s; }
+    .carta-item:nth-child(10) { animation-delay: 1.2s; }
+    /* Continúa para todos los elementos */
+
+    .carta-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.3);
+      border-color: rgba(212, 212, 218, 0.3);
+    }
+
+    .carta-item.leida {
+      background: rgba(94, 128, 221, 0.13);
+      border-color: rgba(94, 107, 221, 0.4);
+    }
+
+    .carta-item.leida::after {
+      content: "✓";
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      color: #665edd;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+
+    .carta-numero {
+      font-size: 0.9em;
+      color: rgba(212, 212, 218, 0.7);
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .carta-fecha {
+      font-size: 1.1em;
+      color: #d4d4da;
+      font-weight: 400;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .carta-preview {
+      font-size: 0.85em;
+      color: rgba(212, 212, 218, 0.8);
+      font-style: italic;
+      opacity: 0.8;
+      line-height: 1.4;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .stats {
+      text-align: center;
+      margin-top: 40px;
+      padding: 25px;
+      background: rgba(255, 253, 231, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards 2s;
+    }
+
+    .stats h3 {
+      color: #d4d4da;
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .progress-bar {
+      background: rgba(255, 255, 255, 0.2);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ffffff, #ffffff);
+      border-radius: 4px;
+      transition: width 0.8s ease;
+      width: 0%;
+    }
+
+    @keyframes slideInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .calendario {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      
+      .header h1 {
+        font-size: 2.2em;
+      }
+      
+      .header p {
+        font-size: 1.1em;
+      }
+      
+      .carta-item {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 10px;
+      }
+      
+      .header h1 {
+        font-size: 1.8em;
+      }
+      
+      .calendario {
+        gap: 12px;
+      }
+      
+      .carta-item {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Partículas de fondo -->
+  <div class="bg-particle" style="left: 10%; animation-delay: 0s;">.</div>
+  <div class="bg-particle" style="left: 30%; animation-delay: 3s;">.</div>
+  <div class="bg-particle" style="left: 50%; animation-delay: 6s;">.</div>
+  <div class="bg-particle" style="left: 70%; animation-delay: 9s;">.</div>
+  <div class="bg-particle" style="left: 90%; animation-delay: 12s;">.</div>
+
+  <div class="container">
+    <div class="header">
+      <h1>📖 Cartas</h1>
+      <p>Un diario de momentos, pensamientos y emociones</p>
+    </div>
+
+    <div class="contador">
+      <span id="cartasLeidas">0</span> de 31 cartas leídas
+    </div>
+
+    <div class="calendario" id="calendario">
+      <!-- Las cartas se generarán aquí -->
+    </div>
+
+    <div class="stats">
+      <h3>Progreso de Lectura</h3>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <p id="porcentaje" style="color: #d4d4da; margin-top: 10px;">0% completado</p>
+    </div>
+  </div>
+
+  <script>
+    // Datos de las cartas
+    const cartas = [
+      { numero: 1, fecha: "Jueves 2 de enero", archivo: "cartas.html", preview: "Y pensar que jamás volvería a saber de ti..." },
+      { numero: 2, fecha: "Jueves 23 de enero", archivo: "carta2.html", preview: "Hoy, mientras trabajo, mientras mis manos..." },
+      { numero: 3, fecha: "Viernes 31 de enero", archivo: "carta3.html", preview: "Otra noche mas, una de esas donde..." },
+      { numero: 4, fecha: "Lunes 3 de febrero", archivo: "carta4.html", preview: "Ya no puedo seguir callando, no puedo seguir..." },
+      { numero: 5, fecha: "Jueves 6 de febrero", archivo: "carta5.html", preview: "Te juro…" },
+      { numero: 6, fecha: "Viernes 15 de febrero", archivo: "carta6.html", preview: "Tarde? O no se, asi dijiste..." },
+      { numero: 7, fecha: "Lunes 31 de marzo", archivo: "carta7.html", preview: "Marzo fue un silencio obligado..." },
+      { numero: 8, fecha: "Jueves 3 de abril", archivo: "carta8.html", preview: "Diavlo qe sí te acordaste de mi cumpleaños🙀" },
+      { numero: 9, fecha: "Jueves 10 de abril", archivo: "carta9.html", preview: "Hoy taba un poco feli porque pense qe..." },
+      { numero: 10, fecha: "Domingo 13 de abril", archivo: "carta10.html", preview: "Qe mielda hiciste con tu pelo?..." },
+      { numero: 11, fecha: "Jueves 1 de mayo", archivo: "carta11.html", preview: "Desde qe empezó este mes..." },
+      { numero: 12, fecha: "Lunes 12 de mayo", archivo: "carta12.html", preview: "Una semana... si eso fue lo qe necesitaba..." },
+      { numero: 13, fecha: "Miércoles 28 de mayo", archivo: "carta13.html", preview: "Si tan solo me escucharas en este momento..." },
+      { numero: 14, fecha: "Lunes 2 de junio", archivo: "carta14.html", preview: "Como quisiera tenerte, solo para quedarme ahi..." },
+      { numero: 15, fecha: "Lunes 9 de junio", archivo: "carta15.html", preview: "No sé bien qe me pasa estos días..." },
+      { numero: 16, fecha: "Lunes 16 de junio", archivo: "carta16.html", preview: "De lo poco qe me dijiste..." },
+      { numero: 17, fecha: "Viernes 20 de junio", archivo: "carta17.html", preview: "Ni modo, de esta forma puedo hablar contigo..," },
+      { numero: 18, fecha: "Sábado 21 de junio", archivo: "carta18.html", preview: "diomio... te lo dije..." },
+      { numero: 19, fecha: "Domingo 22 de junio", archivo: "carta19.html", preview: "Y llego el dia..." },
+      { numero: 20, fecha: "Lunes 23 de junio", archivo: "carta20.html", preview: "Me pase… si, me pasee..." },
+      { numero: 21, fecha: "Lunes 23 de junio (noche)", archivo: "carta21.html", preview: "Ah ok ok, Noe calmateee...." },
+      { numero: 22, fecha: "Martes 24 de junio", archivo: "carta22.html", preview: "Noe te falla?, pero si..." },
+      { numero: 23, fecha: "Lunes 30 de junio", archivo: "carta23.html", preview: "Mmmm… no sé si deba poner el día exactamente..." },
+      { numero: 24, fecha: "Miércoles 30 de junio", archivo: "carta24.html", preview: "Pero bueno… te digo algo mas?..." },
+      { numero: 25, fecha: "Domingo 6 de julio", archivo: "carta25.html", preview: "Noe… no puedes irte asi, nada mas..." },
+      { numero: 26, fecha: "Viernes 11 de julio", archivo: "carta26.html", preview: "Todo lo qe me pasa, antes de entenderlo..." },
+      { numero: 27, fecha: "Lunes 21 de julio", archivo: "carta27.html", preview: "Te quiero a mi lado..." },
+      { numero: 28, fecha: "Viernes 25 de julio", archivo: "carta28.html", preview: "Hoy te soñe, te soñe..." },
+      { numero: 29, fecha: "Viernes 1 de Agosto", archivo: "carta29.html", preview: "Si... vine a escribirte otra mas..." },
+      { numero: 30, fecha: "Martes 5 de Agosto", archivo: "carta30.html", preview: "Creo que esta sera la ultima carta..." },
+      { numero: 31, fecha: "Jueves 21 de Agosto", archivo: "carta31.html", preview: "Bueno este dia tampoco me olvidaria, o weno..." }
+    ];
+
+
+    // Función para verificar si una carta ha sido leída
+    function estaLeida(numero) {
+      return localStorage.getItem(`carta_${numero}_leida`) === 'true';
+    }
+
+    // Función para marcar una carta como leída
+    function marcarComoLeida(numero) {
+      localStorage.setItem(`carta_${numero}_leida`, 'true');
+      actualizarProgreso();
+    }
+
+    // Generar el calendario de cartas
+    function generarCalendario() {
+      const calendario = document.getElementById('calendario');
+      
+      cartas.forEach((carta, index) => {
+        const cartaDiv = document.createElement('div');
+        cartaDiv.className = `carta-item ${estaLeida(carta.numero) ? 'leida' : ''}`;
+        cartaDiv.style.animationDelay = `${0.3 + (index * 0.1)}s`;
+        
+        cartaDiv.innerHTML = `
+          <div class="carta-numero">Carta ${carta.numero}</div>
+          <div class="carta-fecha">${carta.fecha}</div>
+          <div class="carta-preview">${carta.preview}</div>
+        `;
+        
+        cartaDiv.addEventListener('click', () => {
+          // Marcar como leída antes de navegar
+          if (!estaLeida(carta.numero)) {
+            marcarComoLeida(carta.numero);
+          }
+          window.location.href = carta.archivo;
+        });
+        
+        calendario.appendChild(cartaDiv);
+      });
+    }
+
+    // Actualizar progreso de lectura
+    function actualizarProgreso() {
+      const cartasLeidas = cartas.filter(carta => estaLeida(carta.numero)).length;
+      const porcentaje = Math.round((cartasLeidas / cartas.length) * 100);
+      
+      document.getElementById('cartasLeidas').textContent = cartasLeidas;
+      document.getElementById('porcentaje').textContent = `${porcentaje}% completado`;
+      
+      setTimeout(() => {
+        document.getElementById('progressBar').style.width = `${porcentaje}%`;
+      }, 500);
+    }
+
+    // Crear partículas aleatorias
+    function createRandomParticle() {
+      const particles = ['.', '.', '.', '.', '.'];
+      const particle = document.createElement('div');
+      particle.className = 'bg-particle';
+      particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      particle.style.animationDelay = Math.random() * 3 + 's';
+      
+      const isMobile = window.innerWidth <= 768;
+      particle.style.fontSize = (Math.random() * (isMobile ? 6 : 8) + (isMobile ? 6 : 8)) + 'px';
+      
+      document.body.appendChild(particle);
+      
+      setTimeout(() => {
+        if (particle.parentNode) {
+          particle.remove();
+        }
+      }, 18000);
+    }
+
+    // Inicializar
+    document.addEventListener('DOMContentLoaded', function() {
+      generarCalendario();
+      actualizarProgreso();
+      
+      // Crear partícula cada 2 segundos
+      setInterval(createRandomParticle, 2000);
+    });
+  </script>
+<script>
+(function() {
+    // Obtener nombre de la página actual
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const entryTime = new Date().toLocaleString('es-ES');
+    const entryTimestamp = Date.now();
+    
+    // Crear ID único para esta sesión
+    const sessionId = 'session_' + entryTimestamp + '_' + Math.random().toString(36).substr(2, 9);
+    
+    // Registrar entrada
+    console.log(`🔍 TRACKING: Entrada a ${currentPage} - ${entryTime}`);
+    
+    // Crear objeto de log
+    const logEntry = {
+        id: sessionId,
+        page: currentPage,
+        entryTime: entryTime,
+        entryTimestamp: entryTimestamp,
+        exitTime: null,
+        exitTimestamp: null,
+        duration: null
+    };
+    
+    // Guardar en localStorage
+    let logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+    logs.push(logEntry);
+    localStorage.setItem('pageLogs', JSON.stringify(logs));
+    
+    // Función para registrar salida
+    function logExit() {
+        const exitTime = new Date().toLocaleString('es-ES');
+        const exitTimestamp = Date.now();
+        const duration = exitTimestamp - entryTimestamp;
+        
+        console.log(`🚪 TRACKING: Salida de ${currentPage} - ${exitTime} (Duración: ${Math.floor(duration/1000)}s)`);
+        
+        // Actualizar el log con la información de salida
+        let logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+        const logIndex = logs.findIndex(log => log.id === sessionId);
+        
+        if (logIndex !== -1) {
+            logs[logIndex].exitTime = exitTime;
+            logs[logIndex].exitTimestamp = exitTimestamp;
+            logs[logIndex].duration = duration;
+            localStorage.setItem('pageLogs', JSON.stringify(logs));
+        }
+    }
+    
+    // Registrar salida cuando se cierra la ventana/pestaña
+    window.addEventListener('beforeunload', logExit);
+    
+    // Registrar salida cuando se va a otra página
+    window.addEventListener('pagehide', logExit);
+    
+    // Registrar salida cuando el usuario cambia de pestaña (opcional)
+    document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'hidden') {
+            logExit();
+        }
+    });
+    
+    // Heartbeat cada 30 segundos para mantener la sesión activa
+    setInterval(function() {
+        console.log(`💓 TRACKING: Usuario activo en ${currentPage}`);
+    }, 30000);
+    
+    // Debug: Mostrar logs actuales en consola
+    console.log('📊 Logs actuales:', JSON.parse(localStorage.getItem('pageLogs') || '[]'));
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta 27</title>
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJDXE2HD3E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TJDXE2HD3E');
+</script>
+
+ <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+    background: url('fondo/nuevo8.jpeg') center/cover fixed;
+    background-color: rgba(255, 255, 255, 0); /* capa de luz encima */
+    background-blend-mode: lighten; /* mezcla para aclarar la imagen */
+    font-family: 'Playpen Sans', cursive;
+    color: #283618;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Partículas flotantes de fondo */
+    .bg-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.747);
+      font-size: 12px;
+      animation: bgFloat 15s linear infinite;
+    }
+
+    @keyframes bgFloat {
+      0% {
+        transform: translateY(100vh) translateX(0px);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-100px) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    .cartas {
+      max-width: 850px;
+      margin: 80px auto 0;
+      padding: 40px;
+      background: rgba(255, 253, 231, 0.137);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.185),
+        0 0 0 1px rgba(255, 255, 255, 0.336);
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideInUp 0.8s ease forwards 0.2s;
+    }
+
+    @keyframes slideInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Efecto de papel vintage */
+    .cartas:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(221, 161, 94, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(96, 108, 56, 0.1) 0%, transparent 20%);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .fecha {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #d4d4da;           /*#d4d4da*/
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: slideInLeft 0.6s ease forwards 0.6s;
+      padding: 10px 0;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes slideInLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .para, .de {
+      font-size: 1.1em;
+      font-style: italic;
+      color: #d4d4da;
+      margin: 8px 0;
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: slideInLeft 0.5s ease forwards;
+      text-align: left;
+      padding-left: 0;
+    }
+
+    .para {
+      animation-delay: 0.8s;
+    }
+
+    .de {
+      animation-delay: 1s;
+      margin-bottom: 30px;
+    }
+
+    .contenido {
+      font-size: 1.2em;
+      line-height: 2;
+      color: #d4d4da;
+      white-space: pre-line;
+      text-align: justify;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards 1.2s;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.075);
+      border-radius: 15px;
+      border-left: 4px solid #d4d4da;
+      position: relative;
+      margin: 20px 0;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Efecto de papel arrugado */
+    .contenido:before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, transparent 30%, rgba(221, 161, 94, 0.1) 50%, transparent 70%);
+      border-radius: 15px;
+      z-index: -1;
+    }
+
+    .firma {
+      margin-top: 40px;
+      font-size: 1.2em;
+      font-style: italic;
+      color: #283618;
+      text-align: right;
+      opacity: 0;
+      transform: translateX(30px);
+      animation: slideInRight 0.6s ease forwards 1.6s;
+      padding: 15px 0;
+    }
+
+    @keyframes slideInRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .navegacion {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease forwards 2s;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ffffff2d, #ffffff2d);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      font-family: 'Playpen Sans', cursive;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(238, 238, 238, 0.082);
+      min-width: 150px;
+    }
+
+    button:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.6s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+    }
+
+    button:hover:before {
+      left: 100%;
+    }
+
+    button:active {
+      transform: translateY(0) scale(1.02);
+    }
+
+    /* Botón de regreso a inicio - ARREGLADO PARA SER SIEMPRE CIRCULAR */
+    .btn-home {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #ffffff2d(40, 54, 24, 0.9);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-family: 'Special Elite', monospace;
+      transition: all 0.3s ease;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      font-size: 1.2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      min-width: 50px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-home:hover {
+      background: #ffffff2d(40, 54, 24, 1);
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-home:active {
+      transform: scale(1.05);
+    }
+
+    /* Responsive - Tablets */
+    @media (max-width: 1024px) {
+      .cartas {
+        max-width: 90%;
+        padding: 30px;
+      }
+      
+      .fecha {
+        font-size: 1.3em;
+      }
+      
+      .contenido {
+        font-size: 1.15em;
+        padding: 20px;
+      }
+    }
+
+    /* Responsive - Tablets pequeñas y móviles grandes */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+      
+      .cartas {
+        margin: 70px auto 0;
+        padding: 25px 20px;
+        border-radius: 15px;
+      }
+
+      .fecha {
+        font-size: 1.2em;
+        text-align: left;
+        word-wrap: break-word;
+      }
+
+      .para, .de {
+        font-size: 1em;
+        text-align: left;
+        padding-left: 0;
+      }
+
+      .contenido {
+        font-size: 1.1em;
+        line-height: 1.8;
+        padding: 20px 15px;
+        text-align: left;
+      }
+
+      .navegacion {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+
+      button {
+        width: 100%;
+        min-width: unset;
+        max-width: 280px;
+        padding: 14px 20px;
+      }
+
+      /* Botón home mantiene forma circular en móviles */
+      .btn-home {
+        top: 15px;
+        left: 15px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.1em;
+      }
+    }
+
+    /* Responsive - Móviles pequeños */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      
+      .cartas {
+        margin: 60px auto 0;
+        padding: 20px 15px;
+        border-radius: 12px;
+      }
+
+      .fecha {
+        font-size: 1.1em;
+        margin-bottom: 15px;
+        padding: 8px 0;
+        line-height: 1.3;
+      }
+
+      .para, .de {
+        font-size: 0.95em;
+        margin: 6px 0;
+      }
+
+      .contenido {
+        font-size: 1em;
+        line-height: 1.7;
+        padding: 15px 12px;
+        margin: 15px 0;
+      }
+
+      .navegacion {
+        margin-top: 30px;
+        gap: 12px;
+      }
+
+      button {
+        padding: 12px 18px;
+        font-size: 1em;
+        border-radius: 20px;
+      }
+
+      /* Botón home circular en móviles pequeños */
+      .btn-home {
+        top: 10px;
+        left: 10px;
+        width: 40px;
+        height: 40px;
+        font-size: 1em;
+      }
+
+      /* Reducir el tamaño de las partículas en móviles */
+      .bg-particle {
+        font-size: 8px;
+      }
+    }
+
+    /* Responsive - Móviles muy pequeños */
+    @media (max-width: 360px) {
+      body {
+        padding: 8px;
+      }
+      
+      .cartas {
+        padding: 18px 12px;
+      }
+
+      .fecha {
+        font-size: 1em;
+        line-height: 1.2;
+      }
+
+      .para, .de {
+        font-size: 0.9em;
+      }
+
+      .contenido {
+        font-size: 0.95em;
+        line-height: 1.6;
+        padding: 12px 10px;
+      }
+
+      button {
+        padding: 10px 15px;
+        font-size: 0.95em;
+      }
+
+      /* Botón home circular en móviles muy pequeños */
+      .btn-home {
+        top: 8px;
+        left: 8px;
+        width: 38px;
+        height: 38px;
+        font-size: 0.9em;
+      }
+    }
+
+    /* Landscape móviles */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .cartas {
+        margin: 60px auto 5px;
+        padding: 15px;
+      }
+
+      .fecha {
+        margin-bottom: 10px;
+        font-size: 1em;
+      }
+
+      .contenido {
+        margin: 10px 0;
+        padding: 15px;
+        line-height: 1.5;
+      }
+
+      .navegacion {
+        margin-top: 20px;
+      }
+
+      .btn-home {
+        top: 8px;
+        left: 8px;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    /* Evitar overflow horizontal en todos los dispositivos */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* Asegurar que el texto no se salga */
+    .fecha, .para, .de, .contenido {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    /* Efecto de typing para el contenido */
+    .typing-effect {
+      overflow: hidden;
+      animation: typing 3s steps(100) forwards 1.5s;
+    }
+
+    @keyframes typing {
+      from { max-height: 0; }
+      to { max-height: 1000px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Partículas de fondo -->
+  <div class="bg-particle" style="left: 10%; animation-delay: 0s;">.</div>
+  <div class="bg-particle" style="left: 30%; animation-delay: 3s;">.</div>
+  <div class="bg-particle" style="left: 50%; animation-delay: 6s;">.</div>
+  <div class="bg-particle" style="left: 70%; animation-delay: 9s;">.</div>
+  <div class="bg-particle" style="left: 90%; animation-delay: 12s;">.</div>
+
+  <!-- Botón para regresar al inicio -->
+  <button class="btn-home" onclick="window.location.href='Indice.html'">🏠</button>
+
+  <div class="cartas">
+    <h1 class="fecha">📆 Lunes 21 de Julio de 2025 (02:08 am)</h1>
+    <p class="para">Para: Noe</p>
+    <p class="de">De: Melina</p>
+
+    <p class="contenido">
+    Te quiero a mi lado… aunqe ya haya tomado esta desicion, no para alejarme de ti, sino para mejorar 
+    y poder al menos saber qe todo lo que hago es por una razon... como tu, 
+    eres una de las razones qe quiero... donde no se si vea ese futuro contigo, o tenga qe construirlo 
+    para alcanzar ese futuro qe anhelo tanto...
+    Ademas, debo decirlo ahora? porqe siento las ganas de gritarte, romper mis propias reglas y ir tras de ti, 
+    aunqe no me parece lo correcto, o no lo se...Es muy apresurado, como solo ir y decir qe 
+    aun te quiero serca o cosas asi..., despues de qe haiga ciertas complicaciones qe se deben arreglar, entre lo dos...
+    Pero como te digo Noe, me encanta tanto sufrir... porque? porqe apesar de qe me haya tomado la distancia, 
+    y mas con estos problemas de mi, con emociones, sentimientos qe me consumen por dentro. ya sea qe estoss 
+    sean provocados por mi familia, por la sociedad, por mis pensamientos, por mi misma...
+    Fui a ti a sufrir el doble, porque aunqe me duela, me gusta ese dolor. 
+    Fui en mis archivos de mi PC en busca de un recuerdo en donde tu hiciste algo tan hermoso que jamas olvidare.
+    me la pase mirando el video una y otra vez. mirando en como yo me escucho tan emocionada por lo qe me hiciste para mi 
+    en mi cumpleaños...y mas en como ahora sigo amando esa voz, esa risa, qe no puedo explicar esa sensacion 
+    de cuando te escucho, es tam hermoso, te lo juro. Qe tanto quisiera escucharte a cada rato… 
+    no puedo evitar sacar cada lagrima de mis ojos cada segundo qe miro el video… es tanto tu extrañeza qe quiero volver 
+    a sentir lo qe llegue a sentir junto contigo, donde cada risa tu tuya sea mia, donde cada momento que sueltes una palabra 
+    sea mia, me duele tanto pero amo ese dolor, lo amo...
+    Llamame loca, pero creo qe es asi como me gusta sufrir por algo que enserio amo mucho... 
+    Y perdoname por lo qe voy a mencionar, es qe yo con mi exnovia, sufri demasiado, 
+    durante dos años, yo si la llegue amar mucho, no sabia qe por una simple malentendido de joda de qe yo le gustaba 
+    iba terminar amandondola en serio. tampoco queria perderla, ella era mi mejor amiga, ya como mi hermana. 
+    Pero dejame contarte esta historia qe quiza tenga sentido en unas cosas que luego te dire.
+    Con ella siempre era muy unida desde los 8 años si no mal recuerdo bien, era la unica persona con la que podia estar, 
+    y la unica que me aceptaba como soy, porque cuando era mas pequeña sufria de bullying por mi cuerpo, pero ella nunca 
+    me habia juzgado por ello. Cuando empezo la pandemia, aun siendo aun inmaduro para estar en una relacion, lo se bien claro, 
+    pero cuando uno ama de verdad lo sabra en cuanto habra sufrido. Y eso me incluyo, porque un dia, ella se declaro y 
+    claro yo pensando qe es broma, ya de costumbre, asi que solo le segui el juego aunque no lo era. 
+    Acepte sin amarla como pareja, solo sabia qe la amaba como mi mejor amiga. Pero cuando me dijo que no era broma, 
+    que era todo en serio en lo que sentia conmigo...Yo no queria lastimarla diciendo que no porque yo solo la veo como 
+    mi mejor amiga del alma, pero de otra menera no. y encima que yo no era de esa misma sexualidad lesbina, 
+    osea aun no me descubria por asi decirlo o aun no sabia sobre eso, porque en ese entonces no me gustaba nadie 
+    o llegue a sentir algo por alguien, solo puedo decir que solo me enamoraba de personajes ficticios, asi como a sasuke xd.
+    entonces, como supe que no era de broma y que era en serio, y no queria ni lastimarla, ni que se aleje de mi por averla rechazado 
+    y toda cosa… ps le correspondi pero diciendo a misma tambien, que hasta ahora lo recuerdo, habia dicho 
+    “Voy a experimentar en como es una relacion lesbica” y ps si lo experimente pero no me esperaba de que con el tiempo 
+    que iba con ella, me iba enamorando cada cosa, con ella supe que era hacer detalles, con ella aprendi a hacer promesas qe se setian, 
+    con ella supe como era sentirse enamorado por primera vez, con ella descubri como era sentirse tener una conexion emocional mutuamente, 
+    con ella aprendi todo… crei que iba llegar muy lejos con ella pero no fue asi, todo por mi culpa, por crearme inseguridades, 
+    por pensar que todo era una farsa, por culpa de creer unas mentiras de unos desgraciados, por ser tan celosa. 
+    por mis malditos sobrepensamientos que jamas supe como expresarlos y ni confesarlos a ella. 
+    pero mas que nada era mas por los celos, la queria tanto que solo queria que me tenga a mi y a nadie mas. 
+    me hacia pasar por otras personas para saber si me era fiel, y lo mas peor hize que la vieran mal. alejandola de sus amigos, 
+    hasta que tambien las odiaran a ella… hablaba mentiras de ella para que se alejen, y solo me tenga a mi… 
+    Hasta que un dia se entero de todo y me odio con toda su alma. 
+    Si reconozco mi error de haber hecho eso, le alaje de sus amigos, hice que la vieran mal, hice qe se sintiera despreciada, 
+    y que todo eso fue culpa mia.. Ella me odia, me sigue odiando, y merezco su odio, porqe fui quien estaba arruinandola en su vida y 
+    quien termino cagandola....siendola yo la que si me amaba y era tan importante para ella, ya sea como pareja y amigos. 
+    La decepcione. La perdi por completo, sufri mucho por 2 años, 2021 y 2022, todo esos dos años estaba mas que yo muriendo, 
+    sin esperanzas, solo deseando volver en tiempo y saber hacer bien las cosas...
+    Pero confieso qe andaba de rogona, esperando qe me diera otra oportunidad. pero siempre las respuestas eran 
+    un “no” o “Te odio”. y asi fue, una vez hasta en san valentin le suplique de nuevo, dandole un testamento de compromiso, 
+    de reconocimiento de mis erros, de mejorar en lo que puedo, de que soy otra persona diferente, y mas...
+    pero recibi la mis misma respuesta pero esta vez no fue de dos palabras. fue de varias donde cada una de ella me hizo callar, 
+    me hizo razonar de que ya no debo seguir intentando, me hizo saber de que me detesta, de que me quiera MUERTA, 
+    de que ya no siga metiendome en su vida. me odia tanto que al poco tiempo de todo, me llegue a enterar 
+    de que se fue del del colegio y mas que se fue a Italia...
+    Desde ahi ya cerre capitulo, cerre pagina y me dispuse a seguir. Ya conmigo misma. Dejando de amarla, y no saber mas de ella... 
+    y fin
+    Pero sabes, me acabo de dar cuenta que se siente bien contarte esto, aunque se que ni me escuchas pero se que que me vas leer pronto.
+    Pero weno, y ahora que sabes de eso de mi perpectiva, te digo de unas cosas q tienen sentido
+    recuerdo que una vez me dijiste que te gustaria que fuera un poco celosa y ps obviamente no quise, 
+    no porque no piense de que me des igual si estas con otra, o por el hecho de que deba demostra con los celos 
+    de que solo debes ser mio o nose. pero no quise por lo que ya pase, y yo por miedo no quiero dañarte en especial a ti, 
+    porque diria que mis celos son muy fuerte que digamos, y me aterra de qe pueda pasar lo mismo lo que paso, asi qe 
+    prefiero solo no serlo nunca en mi vida. 
+    otro en las qe tiene sentido es mi manera de amar, ps si, asi como ame esa chica, te amo a ti pero no estoy diciendo 
+    qe sea como su clon o remplazo, sino en como llego a amar de esa forma
+    Ademas, asi como me dolio perderla, 
+    no quiero imaginar perderte a ti, yo de ti ya no me vuelvo a enamorar de nuevo, ni quiero otra, 
+    ni quiero dar oportunidad a otras para qe esten en mi vida, solo quiero contigo, solo tu y nadie mas. 
+    yo solo se amar por eternidad a una sola persona, y tu estas en ella. 
+    Si llega el dia en qe ya no quieres de mi, ya no me esperas, ya tienes a otra persona quien te hace feliz y 
+    quieras compartir con ella... esta bien lo aceptare. 
+    Quiza por mi orgullo te diga “esta bien, no me importa, cada uno toma su propio camino” es mentira porque 
+    en fondo se que andare diciendo de no quiero qe te vayas, qe te seguire amando incluso si ya no me amas y ames a otra persona. 
+    Tu seras el unico qe amare hasta qe mi alma desaparezca o deja de existir, porque hasta en la muerte te seguire amando...
+    pero weno quien podria hacerte esto, testamentos mas testamentos en cada carta, qe no se si llegues a leer todas, 
+    se que ahora ni hablamos por lo que tome esa desicion de distancia pero lo hago para sanar y no dañarte y no dañarme a mi misma.
+
+    </p>
+    
+    <div class="navegacion">
+      <button onclick="window.location.href='carta28.html'">Siguiente carta ➡</button>
+    </div>
+  </div>
+
+  <script>
+    // Crear más partículas aleatoriamente
+    function createRandomParticle() {
+      const particles = ['.', '.', '.', '.', '.', '.', '.'];
+      const particle = document.createElement('div');
+      particle.className = 'bg-particle';
+      particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      particle.style.animationDelay = Math.random() * 3 + 's';
+      
+      // Ajustar tamaño de partículas según el dispositivo
+      const isMobile = window.innerWidth <= 768;
+      particle.style.fontSize = (Math.random() * (isMobile ? 6 : 8) + (isMobile ? 6 : 8)) + 'px';
+      
+      document.body.appendChild(particle);
+      
+      setTimeout(() => {
+        if (particle.parentNode) {
+          particle.remove();
+        }
+      }, 18000);
+    }
+
+    // Crear partícula cada 2 segundos
+    setInterval(createRandomParticle, 2000);
+
+    // Efecto de entrada suave al cargar la página
+    window.addEventListener('load', function() {
+      document.body.style.opacity = '1';
+    });
+
+    // Efecto de transición suave al cambiar de página
+    document.addEventListener('click', function(e) {
+      if (e.target.tagName === 'BUTTON' && e.target.onclick) {
+        e.preventDefault();
+        document.body.style.transition = 'opacity 0.3s ease';
+        document.body.style.opacity = '0';
+        setTimeout(() => {
+          e.target.onclick();
+        }, 300);
+      }
+    });
+
+    // Detectar orientación y ajustar si es necesario
+    window.addEventListener('orientationchange', function() {
+      setTimeout(function() {
+        window.scrollTo(0, 0);
+      }, 100);
+    });
+    // MARCAR ESTA CARTA COMO LEÍDA AUTOMÁTICAMENTE
+    document.addEventListener('DOMContentLoaded', function() {
+        const nombreArchivo = window.location.pathname.split('/').pop();
+        const numeroMatch = nombreArchivo.match(/carta(\d+)/);
+        
+        if (numeroMatch) {
+            const numeroCarta = parseInt(numeroMatch[1]);
+            localStorage.setItem(`carta_${numeroCarta}_leida`, 'true');
+            console.log(`Carta ${numeroCarta} marcada como leída`);
+        }
+    });
+  </script>
+
+  <!-- ESTE SCRIPT VA EN CADA PÁGINA HTML DE TU PROYECTO -->
+<script type="module">
+// Importar Firebase
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+import { getFirestore, collection, addDoc, updateDoc, doc, query, orderBy, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+// Tu configuración de Firebase (usar la tuya)
+const firebaseConfig = {
+  apiKey: "AIzaSyBZXWAmtcONaMCtyhd_2za0MqBf3ZJsHoE",
+  authDomain: "registro-a9d6a.firebaseapp.com",
+  projectId: "registro-a9d6a",
+  storageBucket: "registro-a9d6a.firebasestorage.app",
+  messagingSenderId: "978829147737",
+  appId: "1:978829147737:web:b15415025532570530",
+  measurementId: "G-WHKKVHBMN6"
+};
+
+// Inicializar Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+(async function() {
+    // Obtener nombre de la página actual
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const entryTime = new Date().toLocaleString('es-ES');
+    const entryTimestamp = Date.now();
+    
+    // Crear ID único para esta sesión
+    const sessionId = 'session_' + entryTimestamp + '_' + Math.random().toString(36).substr(2, 9);
+    
+    // Registrar entrada
+    console.log(`🔍 TRACKING: Entrada a ${currentPage} - ${entryTime}`);
+    
+    // Crear objeto de log
+    const logEntry = {
+        id: sessionId,
+        page: currentPage,
+        entryTime: entryTime,
+        entryTimestamp: entryTimestamp,
+        exitTime: null,
+        exitTimestamp: null,
+        duration: null,
+        userAgent: navigator.userAgent,
+        timestamp: new Date()
+    };
+    
+    let docRef = null;
+    
+    try {
+        // Guardar en Firebase
+        docRef = await addDoc(collection(db, 'pageLogs'), logEntry);
+        console.log("📊 Log guardado en Firebase con ID: ", docRef.id);
+        
+        // También guardar en localStorage como backup
+        let logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+        logs.push({...logEntry, firebaseId: docRef.id});
+        localStorage.setItem('pageLogs', JSON.stringify(logs));
+        
+    } catch (error) {
+        console.error("❌ Error guardando en Firebase: ", error);
+        // Si falla Firebase, al menos guardar en localStorage
+        let logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+        logs.push(logEntry);
+        localStorage.setItem('pageLogs', JSON.stringify(logs));
+    }
+    
+    // Función para registrar salida
+    async function logExit() {
+        const exitTime = new Date().toLocaleString('es-ES');
+        const exitTimestamp = Date.now();
+        const duration = exitTimestamp - entryTimestamp;
+        
+        console.log(`🚪 TRACKING: Salida de ${currentPage} - ${exitTime} (Duración: ${Math.floor(duration/1000)}s)`);
+        
+        try {
+            // Actualizar en Firebase
+            if (docRef) {
+                await updateDoc(docRef, {
+                    exitTime: exitTime,
+                    exitTimestamp: exitTimestamp,
+                    duration: duration
+                });
+                console.log("📊 Salida actualizada en Firebase");
+            }
+        } catch (error) {
+            console.error("❌ Error actualizando salida en Firebase: ", error);
+        }
+        
+        // También actualizar localStorage como backup
+        let logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+        const logIndex = logs.findIndex(log => log.id === sessionId);
+        
+        if (logIndex !== -1) {
+            logs[logIndex].exitTime = exitTime;
+            logs[logIndex].exitTimestamp = exitTimestamp;
+            logs[logIndex].duration = duration;
+            localStorage.setItem('pageLogs', JSON.stringify(logs));
+        }
+    }
+    
+    // Registrar salida cuando se cierra la ventana/pestaña
+    window.addEventListener('beforeunload', logExit);
+    
+    // Registrar salida cuando se va a otra página
+    window.addEventListener('pagehide', logExit);
+    
+    // Registrar salida cuando el usuario cambia de pestaña
+    document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'hidden') {
+            logExit();
+        }
+    });
+    
+    // Heartbeat cada 30 segundos para mantener la sesión activa
+    setInterval(function() {
+        console.log(`💓 TRACKING: Usuario activo en ${currentPage}`);
+    }, 30000);
+    
+})();
+</script>
+
+</body>
+</html>

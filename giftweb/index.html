@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portada</title>
+    <!-- Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJDXE2HD3E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TJDXE2HD3E');
+</script>
+
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff&family=Playpen+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: url('fondo/nuevo5.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      background-attachment: fixed;
+      font-family: 'DynaPuff', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll;
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 50px;
+      }
+    }
+  
+    /* Partículas flotantes */
+    .particle {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.664);
+      font-size: 20px;
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+      50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+    }
+
+    .particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { top: 60%; left: 85%; animation-delay: 2s; }
+    .particle:nth-child(3) { top: 80%; left: 20%; animation-delay: 4s; }
+    .particle:nth-child(4) { top: 30%; left: 75%; animation-delay: 1s; }
+    .particle:nth-child(5) { top: 70%; left: 60%; animation-delay: 3s; }
+
+    .portada {
+      text-align: center;
+      padding: 50px 40px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transform: translateY(50px);
+      opacity: 0;
+      animation: fadeInUp 1.2s ease forwards 0.5s;
+      max-width: 650px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .content-top {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .titulo {
+      font-size: 3em;
+      color: #d4d4da;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: typewriter 2s steps(20) forwards 1.5s;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #d4d4da;
+      width: fit-content;
+      margin: 0 auto 30px;
+    }
+
+    @keyframes typewriter {
+      from { width: 0; opacity: 1; }
+      to { width: 100%; opacity: 1; }
+    }
+
+    .subtitulo {
+      font-size: 3em;
+      margin-bottom: 40px;
+      color: #d4d4da;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards 3.5s;
+    }
+
+    /* imagen */
+    .image-container {
+      width: 100%;
+      max-width: 300px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      border: 2px dashed rgba(13, 17, 27, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 1.1em;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards 4s;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      aspect-ratio: 1; /* Mantiene proporción cuadrada */
+    }
+
+    .image-container:hover {
+      background: rgba(255, 255, 255, 0.329);
+      border-color: rgba(255, 255, 255, 0);
+    }
+
+    /* Imagen para qe lo llene */
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      border-radius: 13px; /* Ligeramente menor que el contenedor */
+      object-fit: cover;
+      object-position: center;
+      box-shadow: 0 8px 20px rgba(12, 5, 5, 0.397);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.267);
+    }
+
+    .image-container img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      border-color: rgba(221, 161, 94, 0.4);
+    }
+
+    .btn-container {
+      opacity: 0;
+      transform: scale(0.8);
+      animation: popIn 0.6s ease forwards 4.5s;
+      margin-top: 20px;
+    }
+
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    button {
+      background: linear-gradient(135deg, #ffffff2d, #ffffff2d);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      font-size: 1.2em;
+      font-family: 'Playpen Sans', cursive;
+      cursor: pointer;
+      border-radius: 50px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.096);
+      width: 100%;
+      max-width: 300px;
+    }
+
+    button:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(255, 255, 255, 0.4);
+    }
+
+    button:hover:before {
+      left: 100%;
+    }
+
+    button:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    /* Efectos de puntos */
+    .heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 15px;
+      animation: heartFloat 8s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes heartFloat {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .portada {
+        padding: 30px 20px;
+        margin: 10px;
+        min-height: 85vh;
+        max-width: none;
+        border-radius: 15px;
+      }
+      
+      .titulo {
+        font-size: 2.2em;
+        white-space: normal;
+        border-right: none;
+        animation: fadeInUp 1s ease forwards 1.5s;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+      
+      .subtitulo {
+        font-size: 2.2em;
+        margin-bottom: 25px;
+        line-height: 1.4;
+      }
+
+      .image-container {
+        max-width: 280px;
+        margin: 20px auto;
+        padding: 8px; /* Padding interno para el borde */
+      }
+
+      button {
+        font-size: 1em;
+        padding: 12px 30px;
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .portada {
+        padding: 25px 15px;
+        margin: 5px;
+      }
+
+      .titulo {
+        font-size: 1.8em;
+      }
+
+      .subtitulo {
+        font-size: 1.8em;
+      }
+
+      .image-container {
+        max-width: 240px;
+        margin: 15px auto;
+        padding: 6px;
+      }
+
+      button {
+        font-size: 0.9em;
+        padding: 10px 25px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .image-container {
+        max-width: 200px;
+        padding: 5px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      @keyframes typewriter {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particle">.</div>
+  <div class="particle">.</div>
+  <div class="particle">.</div>
+  <div class="particle">.</div>
+  <div class="particle">.</div>
+
+  <div class="portada">
+    <div class="content-top">
+      <h1 class="titulo">CADA PALABRA SON PARA</h1>
+      <p class="subtitulo">PARA TI</p>
+      <div class="image-container">
+        <img src="fondo/persona.jpeg" alt="Imagen especial">
+      
+      </div>
+      
+      <div class="btn-container">
+        <button onclick="window.location.href='aviso.html'">Abrir cartas</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Crear puntos aleatorios
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '.';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      document.body.appendChild(heart);
+      
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    // Crear punto cada 3 segundos
+    setInterval(createHeart, 3000);
+    
+    setTimeout(() => {
+      createHeart();
+      setTimeout(createHeart, 1000);
+      setTimeout(createHeart, 2000);
+    }, 2000);
+
+    if ('ontouchstart' in window) {
+      document.addEventListener('touchstart', function() {}, true);
+    }
+  </script>
+
+<script type="module">
+// Importar Firebase
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+import { getFirestore, collection, addDoc, updateDoc, doc, query, orderBy, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBZXWAmtcONaMCtyhd_2za0MqBf3ZJsHoE",
+  authDomain: "registro-a9d6a.firebaseapp.com",
+  projectId: "registro-a9d6a",
+  storageBucket: "registro-a9d6a.firebasestorage.app",
+  messagingSenderId: "978829147737",
+  appId: "1:978829147737:web:b15415025532570530",
+  measurementId: "G-WHKKVHBMN6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+(async function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const entryTime = new Date().toLocaleString('es-ES');
+    const entryTimestamp = Date.now();
+    const sessionId = 'session_' + entryTimestamp + '_' + Math.random().toString(36).substr(2, 9);
+
+    console.log(`🔍 TRACKING: Entrada a ${currentPage} - ${entryTime}`);
+    
+    const logEntry = {
+        id: sessionId,
+        page: currentPage,
+        entryTime: entryTime,
+        entryTimestamp: entryTimestamp,
+        exitTime: null,
+        exitTimestamp: null,
+        duration: null,
+        userAgent: navigator.userAgent,
+        timestamp: new Date()
+    };
+    
+    let docRef = null;
+    
+    try {
+        // Guardar en Firebase
+        docRef = await addDoc(collection(db, 'pageLogs'), logEntry);
+        console.log("📊 Log guardado en Firebase con ID: ", docRef.id);
+        
+        // También guardar en localStorage como backup
+        let logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+        logs.push({...logEntry, firebaseId: docRef.id});
+        localStorage.setItem('pageLogs', JSON.stringify(logs));
+        
+    } catch (error) {
+        console.error("❌ Error guardando en Firebase: ", error);
+        // Si falla en Firebase, al menos guardar en localStorage
+        let logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+        logs.push(logEntry);
+        localStorage.setItem('pageLogs', JSON.stringify(logs));
+    }
+    
+    async function logExit() {
+        const exitTime = new Date().toLocaleString('es-ES');
+        const exitTimestamp = Date.now();
+        const duration = exitTimestamp - entryTimestamp;
+        
+        console.log(`🚪 TRACKING: Salida de ${currentPage} - ${exitTime} (Duración: ${Math.floor(duration/1000)}s)`);
+        
+        try {
+            // Actualizar en Firebase
+            if (docRef) {
+                await updateDoc(docRef, {
+                    exitTime: exitTime,
+                    exitTimestamp: exitTimestamp,
+                    duration: duration
+                });
+                console.log("📊 Salida actualizada en Firebase");
+            }
+        } catch (error) {
+            console.error("❌ Error actualizando salida en Firebase: ", error);
+        }
+        
+        // actualizar localStorage como backup
+        let logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+        const logIndex = logs.findIndex(log => log.id === sessionId);
+        
+        if (logIndex !== -1) {
+            logs[logIndex].exitTime = exitTime;
+            logs[logIndex].exitTimestamp = exitTimestamp;
+            logs[logIndex].duration = duration;
+            localStorage.setItem('pageLogs', JSON.stringify(logs));
+        }
+    }
+
+    window.addEventListener('beforeunload', logExit);
+    window.addEventListener('pagehide', logExit);
+    document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'hidden') {
+            logExit();
+        }
+    });
+    
+    setInterval(function() {
+        console.log(`💓 TRACKING: Usuario activo en ${currentPage}`);
+    }, 30000);
+    
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+.para, .de {
+  font-size: 1.1em;
+  color: #444;
+  margin: 5px 0;
+}
+
+.navegacion {
+  margin-top: 30px;
+}
+
+.navegacion button {
+  margin: 0 10px;
+}

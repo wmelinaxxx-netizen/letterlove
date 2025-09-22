@@ -1,0 +1,42 @@
+/* esto css: style.css 
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  font-family: "Nata Sans", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.portada {
+  text-align: center;
+  padding: 20px;
+}
+
+.titulo {
+  font-size: 2.5em;
+  color: #ffffff;
+}
+
+.subtitulo {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+  color: #dae4bc;
+}
+
+button {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  border: none;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #888888;
+}
+*/

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Sistema de Logs - Firebase Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Courier New', monospace;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .connection-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .status-connected {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+        }
+
+        .status-disconnected {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            border: 1px solid #ff4757;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff4757, #c44569);
+            color: white;
+        }
+
+        .logs-container {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .log-entry {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #00ff88;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .log-entry:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .log-entry.active {
+            border-left-color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .log-date {
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .log-session {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+
+        .log-page {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .log-time {
+            color: #87ceeb;
+        }
+
+        .log-duration {
+            color: #98fb98;
+            font-weight: bold;
+        }
+
+        .log-active {
+            color: #ffd700;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .no-logs {
+            text-align: center;
+            opacity: 0.6;
+            font-style: italic;
+            padding: 40px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #00ff88;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Sistema de Logs</h1>
+            <p>Registro completo de actividad del usuario</p>
+            <div class="connection-status" id="connectionStatus">
+                🔄 Conectando a Firebase...
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalSessions">0</div>
+                <div class="stat-label">Sesiones Totales</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalTime">0m</div>
+                <div class="stat-label">Tiempo Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="averageTime">0m</div>
+                <div class="stat-label">Tiempo Promedio</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="lastVisit">Nunca</div>
+                <div class="stat-label">Última Visita</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="activeSessions">0</div>
+                <div class="stat-label">Sesiones Activas</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="refreshLogs()" id="refreshBtn">🔄 Actualizar</button>
+            <button onclick="exportLogs()" id="exportBtn">💾 Exportar</button>
+            <button onclick="clearFirebaseLogs()" class="btn-danger" id="clearBtn">🗑️ Limpiar Firebase</button>
+        </div>
+
+        <div class="logs-container" id="logsContainer">
+            <div class="loading" id="loading">
+                📡 Cargando datos desde Firebase...
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Importar Firebase
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getFirestore, collection, query, orderBy, onSnapshot, deleteDoc, doc, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+        // Tu configuración de Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZXWAmtcONaMCtyhd_2za0MqBf3ZJsHoE",
+            authDomain: "registro-a9d6a.firebaseapp.com",
+            projectId: "registro-a9d6a",
+            storageBucket: "registro-a9d6a.firebasestorage.app",
+            messagingSenderId: "978829147737",
+            appId: "1:978829147737:web:b15415025532570530",
+            measurementId: "G-WHKKVHBMN6"
+        };
+
+        // Inicializar Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let unsubscribe = null;
+        let allLogs = [];
+        let isConnected = false;
+
+        function updateConnectionStatus(connected) {
+            const statusEl = document.getElementById('connectionStatus');
+            isConnected = connected;
+            
+            if (connected) {
+                statusEl.textContent = '🟢 Conectado a Firebase';
+                statusEl.className = 'connection-status status-connected';
+            } else {
+                statusEl.textContent = '🔴 Desconectado de Firebase';
+                statusEl.className = 'connection-status status-disconnected';
+            }
+            
+            // Habilitar/deshabilitar botones
+            document.getElementById('refreshBtn').disabled = !connected;
+            document.getElementById('clearBtn').disabled = !connected;
+        }
+
+        function listenToFirebase() {
+            try {
+                const q = query(collection(db, 'pageLogs'), orderBy('timestamp', 'desc'));
+                
+                unsubscribe = onSnapshot(q, 
+                    (querySnapshot) => {
+                        updateConnectionStatus(true);
+                        document.getElementById('loading').style.display = 'none';
+                        
+                        allLogs = [];
+                        querySnapshot.forEach((doc) => {
+                            allLogs.push({
+                                id: doc.id,
+                                ...doc.data()
+                            });
+                        });
+                        
+                        displayLogs(allLogs);
+                        updateStats(allLogs);
+                        console.log(`📊 ${allLogs.length} logs cargados desde Firebase`);
+                    },
+                    (error) => {
+                        console.error("Error escuchando Firebase:", error);
+                        updateConnectionStatus(false);
+                        loadLocalLogs(); // Fallback a localStorage
+                    }
+                );
+            } catch (error) {
+                console.error("Error conectando a Firebase:", error);
+                updateConnectionStatus(false);
+                loadLocalLogs();
+            }
+        }
+
+        function loadLocalLogs() {
+            const logs = JSON.parse(localStorage.getItem('pageLogs') || '[]');
+            allLogs = logs;
+            displayLogs(logs);
+            updateStats(logs);
+            document.getElementById('loading').style.display = 'none';
+            console.log(`📊 ${logs.length} logs cargados desde localStorage (backup)`);
+        }
+
+        function displayLogs(logs) {
+            const container = document.getElementById('logsContainer');
+            
+            if (logs.length === 0) {
+                container.innerHTML = '<div class="no-logs">📝 No hay registros aún. Ve a cualquier página para empezar el tracking.</div>';
+                return;
+            }
+            
+            // Agrupar por fecha
+            const logsByDate = {};
+            logs.forEach(log => {
+                const date = log.entryTime ? log.entryTime.split(' ')[0] : 'Fecha desconocida';
+                if (!logsByDate[date]) {
+                    logsByDate[date] = [];
+                }
+                logsByDate[date].push(log);
+            });
+            
+            // Mostrar logs
+            let html = '';
+            Object.keys(logsByDate).sort().reverse().forEach(date => {
+                html += `<div class="log-entry">
+                    <div class="log-date">📅 ${date}</div>`;
+                
+                logsByDate[date].forEach(log => {
+                    const entryTime = log.entryTime ? log.entryTime.split(' ')[1] : 'N/A';
+                    const exitTime = log.exitTime ? log.exitTime.split(' ')[1] : null;
+                    const duration = log.duration ? formatDuration(log.duration) : null;
+                    
+                    const isActive = !exitTime;
+                    const sessionClass = isActive ? 'active' : '';
+                    
+                    html += `<div class="log-session ${sessionClass}">
+                        <div>📄 Página: <span class="log-page">${log.page || 'N/A'}</span></div>
+                        <div>🕐 Entrada: <span class="log-time">${entryTime}</span></div>
+                        <div>🕑 Salida: <span class="log-time ${isActive ? 'log-active' : ''}">${exitTime || '🟢 Activa'}</span></div>
+                        <div>⏱️ Duración: <span class="log-duration ${isActive ? 'log-active' : ''}">${duration || '⏱️ En curso'}</span></div>
+                        ${isActive ? '<div style="color: #ffd700; font-size: 0.9em; margin-top: 5px;">👤 Usuario conectado</div>' : ''}
+                    </div>`;
+                });
+                
+                html += '</div>';
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function updateStats(logs) {
+            let totalSessions = logs.length;
+            let totalTimeMs = 0;
+            let lastVisitTime = 0;
+            let activeSessions = 0;
+            
+            logs.forEach(log => {
+                if (log.duration) {
+                    totalTimeMs += log.duration;
+                }
+                
+                if (!log.exitTime) {
+                    activeSessions++;
+                }
+                
+                if (log.entryTimestamp && log.entryTimestamp > lastVisitTime) {
+                    lastVisitTime = log.entryTimestamp;
+                }
+            });
+            
+            const averageTime = totalSessions > 0 ? totalTimeMs / totalSessions : 0;
+            const lastVisit = lastVisitTime > 0 ? formatLastVisit(lastVisitTime) : 'Nunca';
+            
+            document.getElementById('totalSessions').textContent = totalSessions;
+            document.getElementById('totalTime').textContent = formatDuration(totalTimeMs);
+            document.getElementById('averageTime').textContent = formatDuration(averageTime);
+            document.getElementById('lastVisit').textContent = lastVisit;
+            document.getElementById('activeSessions').textContent = activeSessions;
+        }
+
+        function formatDuration(ms) {
+            if (!ms) return '0s';
+            
+            const seconds = Math.floor(ms / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            
+            if (hours > 0) {
+                return `${hours}h ${minutes % 60}m ${seconds % 60}s`;
+            } else if (minutes > 0) {
+                return `${minutes}m ${seconds % 60}s`;
+            } else {
+                return `${seconds}s`;
+            }
+        }
+
+        function formatLastVisit(timestamp) {
+            const now = new Date();
+            const visit = new Date(timestamp);
+            const diffMs = now - visit;
+            const diffMinutes = Math.floor(diffMs / (1000 * 60));
+            const diffHours = Math.floor(diffMinutes / 60);
+            const diffDays = Math.floor(diffHours / 24);
+            
+            if (diffDays > 0) {
+                return `Hace ${diffDays} días`;
+            } else if (diffHours > 0) {
+                return `Hace ${diffHours} horas`;
+            } else if (diffMinutes > 0) {
+                return `Hace ${diffMinutes} minutos`;
+            } else {
+                return 'Ahora mismo';
+            }
+        }
+
+        window.refreshLogs = function() {
+            if (isConnected) {
+                showNotification('🔄 Datos actualizados desde Firebase');
+            } else {
+                loadLocalLogs();
+                showNotification('🔄 Datos cargados desde backup local');
+            }
+        }
+
+        window.exportLogs = function() {
+            const dataStr = JSON.stringify(allLogs, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `logs_firebase_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            showNotification('💾 Logs exportados');
+        }
+
+        window.clearFirebaseLogs = async function() {
+            if (!isConnected) {
+                showNotification('❌ No conectado a Firebase');
+                return;
+            }
+            
+            if (confirm('¿Estás seguro de que quieres eliminar TODOS los logs de Firebase?')) {
+                try {
+                    const querySnapshot = await getDocs(collection(db, 'pageLogs'));
+                    const deletePromises = [];
+                    
+                    querySnapshot.forEach((document) => {
+                        deletePromises.push(deleteDoc(doc(db, 'pageLogs', document.id)));
+                    });
+                    
+                    await Promise.all(deletePromises);
+                    showNotification('🗑️ Todos los logs eliminados de Firebase');
+                } catch (error) {
+                    console.error("Error eliminando logs:", error);
+                    showNotification('❌ Error eliminando logs');
+                }
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #00ff88;
+                color: #000;
+                padding: 15px 25px;
+                border-radius: 8px;
+                font-weight: bold;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Agregar animaciones CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Inicializar conexión a Firebase
+        listenToFirebase();
+
+        // Cleanup al cerrar la página
+        window.addEventListener('beforeunload', () => {
+            if (unsubscribe) {
+                unsubscribe();
+            }
+        });
+    </script>
+</body>
+</html>
